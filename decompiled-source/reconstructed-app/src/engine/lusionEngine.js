@@ -29271,7 +29271,6 @@ class HomeBalloonsBackground {
       this.mesh.material.uniforms.u_time.value += e * 0.2;
       this.mesh.material.uniforms.u_aspect.value = properties.width / properties.height;
       this.mesh.material.uniforms.u_resolution.value.copy(properties.sharedUniforms.u_resolution.value);
-      this.mesh.material.uniforms.u_color0.value.set(COLORS$1[properties.balloonsColorIndex]);
     }
   }
 }
@@ -29502,7 +29501,7 @@ class HomeBalloons extends Stage3D {
         clearAlpha: 0
       }
     });
-    this.NUM_BALLOONS = SPHERES_DATA.length;
+    this.NUM_BALLOONS = 0;
     this.cacheRT = fboHelper.createRenderTarget(1, 1);
     this.cacheInterRT0 = fboHelper.createRenderTarget(1, 1);
     this.cacheInterRT1 = fboHelper.createRenderTarget(1, 1);
@@ -29682,8 +29681,6 @@ class HomeBalloons extends Stage3D {
       this.balloonList.push(F);
     }
     this._sortedBalloonList = this.balloonList.slice(0);
-    homeBalloonsBackground.init();
-    this.add(homeBalloonsBackground.container);
     homeBalloonsPhysics.initWorld();
     taskManager.add(this);
     this.isReady = true;
